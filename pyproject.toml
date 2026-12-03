@@ -12,18 +12,20 @@ requires = [
   "mqt-core~=3.12.0",
   "nanobind~=3.1.0",
   "scikit-build-core>=1.1",
-  "vcs-versioning>=2.3",
 ]
 
 
 [project]
 name = "mqt-qudits"
+version = "0.5.3.dev0"
+import-names = [ "mqt.qudits" ]
+import-namespaces = [ "mqt" ]
 description = "A Framework For Mixed-Dimensional Qudit Quantum Computing"
 readme = "README.md"
 keywords = [ "design-automation", "MQT", "quantum-computing", "qudits" ]
 license = "MIT"
 license-files = [ "LICENSE" ]
-requires-python = ">=3.11.5,!=3.14.1"
+requires-python = ">=3.11.5"
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Information Technology",
@@ -46,7 +48,6 @@ classifiers = [
   "Topic :: Software Development :: Compilers",
   "Typing :: Typed",
 ]
-dynamic = [ "import-names", "import-namespaces", "version" ]
 dependencies = [
   "h5py>=3.8",
   "h5py>=3.12.1; python_version>='3.12'",
@@ -88,12 +89,11 @@ Discussions = "https://github.com/munich-quantum-toolkit/qudits/discussions"
 dev = [
   { include-group = "build" },
   { include-group = "test" },
-  "nox>=2025.11.12",
+  "mqt-nox~=1.0.2",
 ]
 test = [
   "pytest>=9.0.1",
   "pytest-cov>=7.1",
-  "pytest-sugar>=1.1.1",
   "pytest-xdist>=3.8",
 ]
 docs = [
@@ -114,7 +114,6 @@ build = [
   "mqt-core~=3.12.0",
   "nanobind~=3.1.0",
   "scikit-build-core>=1.1",
-  "vcs-versioning>=2.3",
 ]
 
 
@@ -144,7 +143,6 @@ BUILD_MQT_QUDITS_BINDINGS = "ON"
 version = ">=1.10"
 
 [tool.scikit-build.sdist]
-include = [ "python/mqt/qudits/_version.py" ]
 exclude = [
   "**/.github",
   "**/doc",
@@ -181,7 +179,7 @@ wheel.py-api = "cp315t"
 required-version = ">=0.13.4"
 cache-keys = [
   { file = "pyproject.toml" },
-  { git = { commit = true, tags = true } },
+  { git = { commit = true } },
   { file = "bindings/**/*.cpp" },
 ]
 
@@ -303,7 +301,6 @@ PC170 = "We do not use rST files anymore"
 
 
 [tool.check-sdist]
-sdist-only = [ "python/mqt/qudits/_version.py" ]
 git-only = [
   "docs/*",
   "extern/*",
@@ -361,8 +358,6 @@ strict = true
 testpaths = [ "test/python" ]
 
 
-[tool.coverage]
-
 [tool.coverage.run]
 source = [ "mqt.qudits" ]
 parallel = true
@@ -372,17 +367,12 @@ disable_warnings = [
 core = "sysmon"
 
 [tool.coverage.report]
+precision = 1
 exclude_also = [
   '\.\.\.',
   "if TYPE_CHECKING:",
   "raise AssertionError",
   "raise NotImplementedError",
 ]
-
-
-[[tool.dynamic-metadata]]
-provider = "vcs_versioning"
-
-
-[tool.vcs-versioning]
-write_to = "python/mqt/qudits/_version.py"
+skip_empty = true
+show_missing = true
