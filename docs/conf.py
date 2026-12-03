@@ -76,12 +76,12 @@ intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
     "qiskit": ("https://docs.quantum.ibm.com/api/qiskit/", None),
     "numpy": ("https://numpy.org/doc/stable/", None),
-    "mqt": ("https://mqt.readthedocs.io/en/stable/", None),
-    "ddsim": ("https://mqt.readthedocs.io/projects/ddsim/en/stable/", None),
-    "qmap": ("https://mqt.readthedocs.io/projects/qmap/en/stable/", None),
-    "qcec": ("https://mqt.readthedocs.io/projects/qcec/en/stable/", None),
-    "qecc": ("https://mqt.readthedocs.io/projects/qecc/en/stable/", None),
-    "syrec": ("https://mqt.readthedocs.io/projects/syrec/en/stable/", None),
+    "mqt": ("https://mqt.readthedocs.io/stable/", None),
+    "ddsim": ("https://mqt.readthedocs.io/projects/ddsim/stable/", None),
+    "qmap": ("https://mqt.readthedocs.io/projects/qmap/stable/", None),
+    "qcec": ("https://mqt.readthedocs.io/projects/qcec/stable/", None),
+    "qecc": ("https://mqt.readthedocs.io/projects/qecc/stable/", None),
+    "syrec": ("https://mqt.readthedocs.io/projects/syrec/stable/", None),
 }
 
 myst_enable_extensions = [
@@ -127,7 +127,7 @@ autoapi_python_use_implicit_namespaces = True
 autoapi_root = "api"
 autoapi_add_toctree_entry = False
 autoapi_ignore = [
-    "*/**/_version.py",
+    "*/**/_package_version.py",
 ]
 autoapi_options = [
     "members",
