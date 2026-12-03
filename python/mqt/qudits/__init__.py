@@ -7,8 +7,3 @@
 # Licensed under the MIT License
 
 """MQT Qudits - A framework for mixed-dimensional qudit quantum computing."""
-
-from importlib.metadata import version
-
-__version__ = version("mqt-qudits")
-__all__ = ["__version__"]
