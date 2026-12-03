@@ -126,9 +126,6 @@ autoapi_dirs = ["../python/mqt"]
 autoapi_python_use_implicit_namespaces = True
 autoapi_root = "api"
 autoapi_add_toctree_entry = False
-autoapi_ignore = [
-    "*/**/_package_version.py",
-]
 autoapi_options = [
     "members",
     "imported-members",

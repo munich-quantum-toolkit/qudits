@@ -8,11 +8,7 @@
 
 """MQT Qudits - A framework for mixed-dimensional qudit quantum computing."""
 
-from __future__ import annotations
+from importlib.metadata import version
 
-from ._package_version import __version__, version_info
-
-__all__ = [
-    "__version__",
-    "version_info",
-]
+__version__ = version("mqt-qudits")
+__all__ = ["__version__"]
