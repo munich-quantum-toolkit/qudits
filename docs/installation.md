@@ -74,7 +74,7 @@ downloaded and installed.
 Verify the installation:
 
 ```console
-python -c "import mqt.qudits; print(mqt.qudits.__version__)"
+python -c "from importlib.metadata import version; print(version('mqt.qudits'))"
 ```
 
 This prints the installed package version.
