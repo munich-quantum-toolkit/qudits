@@ -24,7 +24,7 @@ if TYPE_CHECKING:
 
 
 class LevelGraph(nx.Graph):
-    def __new__(cls, *args: object, **kwargs: object) -> Self:  # ruff:ignore[unused-static-method-argument]
+    def __new__(cls, *args: object, **kwargs: object) -> Self:  # ruff:ignore[unused-static-method-parameter]
         return object.__new__(cls)
 
     def __init__(
