@@ -145,7 +145,7 @@ class Gate(Instruction):
         self.check_long_range()
         return self
 
-    def validate_parameter(self, parameter: Parameter) -> bool:  # ruff:ignore[unused-method-argument, no-self-use]
+    def validate_parameter(self, parameter: Parameter) -> bool:  # ruff:ignore[unused-method-parameter, unused-self]
         return False
 
     @property
